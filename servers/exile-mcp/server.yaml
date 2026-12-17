@@ -1,0 +1,41 @@
+name: exile-mcp
+image: mcp/exile-mcp
+type: server
+meta:
+  category: games
+  tags:
+    - games
+    - path-of-exile-2
+    - poe2
+    - path-of-building
+    - crafting
+    - trading
+about:
+  title: ExileMcp
+  description: "Path of Exile 2 (1.0) intelligence engine: crafting MDP solver, ilvl sweetspot analyzer, mid-craft Ctrl+C advisor, headless PoB2 build auditor & upgrade roadmap, verified regex compiler, Trade2 search & price comps, and live meta tools."
+  icon: https://avatars.githubusercontent.com/u/117567301?s=200&v=4
+source:
+  project: https://github.com/grayslawson/exile-mcp
+  commit: 41c5a2f89ffd5aa96992726cae959c3c295c19b7
+run:
+  command:
+    - mcp
+config:
+  description: Optional settings for ExileMcp (all core crafting, PoB2, and regex tools work with zero configuration)
+  secrets:
+    - name: exile-mcp.poesessid
+      env: EXILE_MCP_POESESSID
+      example: <YOUR_POESESSID>
+      description: Optional pathofexile.com POESESSID session cookie for signed-in Trade2 weighted searches (sent only to pathofexile.com)
+      required: false
+  env:
+    - name: POE2_LEAGUE
+      example: Conquerors of Wraeclast
+      value: "{{exile-mcp.poe2_league}}"
+  parameters:
+    type: object
+    properties:
+      poe2_league:
+        type: string
+        description: Default Path of Exile 2 league for Trade2 URLs and live price/meta lookups
+        default: Conquerors of Wraeclast
